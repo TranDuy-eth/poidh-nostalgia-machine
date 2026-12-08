@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetTime 94→2016 — The Internet Nostalgia Machine 🕰️</title>
+  <meta name="description" content="Travel back in time through 6 iconic eras of internet history (1994-2016) with morphing UI aesthetics, 56k dial-up synth, memes, and historical sources." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NetTime 94→2016 — Internet Nostalgia Machine" />
+  <meta property="og:description" content="Built for POIDH Base Bounty #1585. Experience 1994 CERN, 1999 GeoCities, 2004 MySpace, 2007 YouTube, 2011 Nyan Cat, and 2016 Vine!" />
+  <meta property="og:url" content="https://tranduy-eth.github.io/poidh-nostalgia-machine/" />
+  <meta property="og:image" content="https://tranduy-eth.github.io/poidh-nostalgia-machine/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://tranduy-eth.github.io/poidh-nostalgia-machine/og-image.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; transition: background 0.35s, color 0.35s; padding: 14px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .timeline-bar {
+      background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 14px 16px;
+      border: 2px solid #f472b6; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .timeline-title { font-weight: 800; font-size: 17px; color: #facc15; }
+    .era-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .era-btn {
+      border: 1px solid #38bdf8; background: #1e293b; color: #e2e8f0;
+      padding: 7px 12px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+    .era-btn.active { background: #f472b6; color: #0f172a; border-color: #f472b6; }
+    .browser-frame { border-radius: 10px; overflow: hidden; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35); }
+    .browser-chrome { padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; }
+    .address-bar { padding: 6px 10px; font-family: monospace; font-size: 12px; border-radius: 4px; margin: 8px 14px; }
+    .viewport { padding: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .panel { padding: 14px; border-radius: 8px; }
+    .toy-btn { padding: 10px 14px; border-radius: 8px; border: none; font-weight: 800; cursor: pointer; margin-top: 8px; }
+    .guestbook-list { margin-top: 10px; font-size: 13px; max-height: 110px; overflow-y: auto; }
+    .footer-bar {
+      margin-top: 16px; text-align: center; font-size: 12px; color: #94a3b8;
+      background: #0f172a; padding: 10px; border-radius: 10px;
+    }
+    .footer-bar a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+
+    /* Era Skins */
+    body.era-1994 { background: #c0c0c0; color: #000000; font-family: "Times New Roman", Times, serif; }
+    body.era-1994 .browser-frame { background: #dcdcdc; border: 2px outset #ffffff; border-radius: 0; }
+    body.era-1994 .browser-chrome { background: #000080; color: #ffffff; }
+    body.era-1994 .address-bar { background: #ffffff; border: 2px inset #808080; color: #000; }
+    body.era-1994 .panel { background: #e8e8e8; border: 1px solid #000; border-radius: 0; }
+    body.era-1994 a { color: #0000ee; }
+
+    body.era-1999 {
+      background: radial-gradient(#ffffff 1px, transparent 1px) 0 0 / 28px 28px #07072b;
+      color: #fef08a; font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+    }
+    body.era-1999 .browser-frame { background: #c0c0c0; border: 3px outset #ffffff; border-radius: 0; }
+    body.era-1999 .browser-chrome { background: #000080; color: #ffffff; }
+    body.era-1999 .address-bar { background: #ffffff; border: 2px inset #808080; color: #000; }
+    body.era-1999 .viewport { background: #090938; color: #fef08a; }
+    body.era-1999 .panel { background: #131356; border: 2px dashed #38bdf8; }
+    body.era-1999 .toy-btn { background: #facc15; color: #000; }
+
+    body.era-2004 { background: linear-gradient(180deg, #dbeafe, #eff6ff); color: #1e293b; font-family: Verdana, Tahoma, sans-serif; }
+    body.era-2004 .browser-frame { background: #ffffff; border: 2px solid #2563eb; }
+    body.era-2004 .browser-chrome { background: linear-gradient(180deg, #3b82f6, #1d4ed8); color: #fff; }
+    body.era-2004 .address-bar { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; }
+    body.era-2004 .panel { background: #f8fafc; border: 2px solid #f97316; }
+    body.era-2004 .toy-btn { background: linear-gradient(180deg, #60a5fa, #2563eb); color: #fff; }
+
+    body.era-2007 { background: #e5e7eb; color: #111827; font-family: "Lucida Grande", Arial, sans-serif; }
+    body.era-2007 .browser-frame { background: #ffffff; border: 1px solid #9ca3af; }
+    body.era-2007 .browser-chrome { background: linear-gradient(180deg, #e5e7eb, #9ca3af); color: #111827; }
+    body.era-2007 .address-bar { background: #ffffff; border: 1px solid #9ca3af; }
+    body.era-2007 .panel { background: #f9fafb; border: 1px solid #d1d5db; }
+    body.era-2007 .toy-btn { background: #ef4444; color: #fff; }
+
+    body.era-2011 { background: #0f3866; color: #f8fafc; font-family: "Segoe UI", Arial, sans-serif; }
+    body.era-2011 .browser-frame { background: #1e293b; border: 2px solid #38bdf8; }
+    body.era-2011 .browser-chrome { background: #0f172a; color: #38bdf8; }
+    body.era-2011 .address-bar { background: #334155; color: #f8fafc; }
+    body.era-2011 .panel { background: #0f172a; border: 2px solid #ec4899; }
+    body.era-2011 .toy-btn { background: #ec4899; color: #fff; }
+
+    body.era-2016 { background: linear-gradient(135deg, #2e1065, #701a75); color: #fdf4ff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body.era-2016 .browser-frame { background: #18181b; border: 2px solid #22d3ee; }
+    body.era-2016 .browser-chrome { background: #09090b; color: #22d3ee; }
+    body.era-2016 .address-bar { background: #27272a; color: #f472b6; }
+    body.era-2016 .panel { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(34, 211, 238, 0.45); }
+    body.era-2016 .toy-btn { background: #22d3ee; color: #09090b; }
+  </style>
+</head>
+<body class="era-1999">
+  <div class="container">
+    <div class="timeline-bar">
+      <div class="timeline-title">🕰️ NETTIME 94→2016: INTERNET NOSTALGIA MACHINE</div>
+      <div class="era-pills" id="eraPills"></div>
+    </div>
+
+    <div class="browser-frame">
+      <div class="browser-chrome">
+        <span id="chromeTitle">Netscape Communicator 4.7</span>
+        <span id="hitCounter">Visitor #001999</span>
+      </div>
+      <div class="address-bar" id="addressBar">http://www.geocities.com/TimesSquare/Arcade/1999/</div>
+      <div class="viewport">
+        <h2 id="eraHeadline" style="margin:0 0 6px;"></h2>
+        <p id="eraIntro" style="margin:0 0 12px; line-height:1.5;"></p>
+
+        <div class="grid">
+          <div class="panel">
+            <h3 style="margin:0 0 8px;">🌐 Top Websites & Platforms</h3>
+            <ul id="sitesList" style="margin:0; padding-left:18px; line-height:1.55;"></ul>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 8px;">🔥 Viral Memes, Games & Culture</h3>
+            <ul id="memesList" style="margin:0; padding-left:18px; line-height:1.55;"></ul>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <h3 style="margin:0 0 6px;">🎛️ Era Sound & Interactive Toy</h3>
+            <p id="toyDesc" style="margin:0; font-size:13px;"></p>
+            <button class="toy-btn" id="toyBtn">Play Sound / Interact</button>
+            <div id="toyOutput" style="margin-top:8px; font-size:13px; font-weight:700;"></div>
+          </div>
+          <div class="panel">
+            <h3 style="margin:0 0 6px;">📝 Time-Capsule Guestbook</h3>
+            <div style="display:flex; gap:6px;">
+              <input id="gbInput" type="text" placeholder="Leave a note for this era..." style="flex:1; padding:7px; border-radius:6px; border:1px solid #94a3b8;" />
+              <button class="toy-btn" id="gbBtn" style="margin-top:0;">Sign</button>
+            </div>
+            <div class="guestbook-list" id="gbList"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <b>📚 Verified Historical Sources:</b> <span id="sourcesText" style="font-size:13px;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      Built for <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener">POIDH Base Bounty #1585</a> •
+      <a href="https://github.com/TranDuy-eth/poidh-nostalgia-machine" target="_blank" rel="noopener">MIT Open Source Repo</a>
+    </div>
+  </div>
+
+  <script>
+    const ERAS = {
+      1994: {
+        chrome: 'NCSA Mosaic 2.0 (1994)',
+        url: 'http://info.cern.ch/hypertext/WWW/TheProject.html',
+        headline: 'The Birth of the Commercial Web (1994)',
+        intro: 'Plain gray backgrounds, blue underlined links, and 14.4k modems. Netscape Navigator 1.0 launches, Yahoo! starts as "Jerry and David\'s Guide", and Pizza Hut experiments with the first online food order.',
+        sites: ['CERN WorldWideWeb (info.cern.ch)', 'Yahoo! Directory (stanford.edu/~yc)', 'Whitehouse.gov (launched Oct 1994)', 'PizzaNet Online Ordering'],
+        memes: ['Usenet ASCII art & signatures', '"On the Internet, nobody knows you\'re a dog"', 'Doom II LAN parties over IPX', 'First banner ad ("Have you ever clicked your mouse right HERE?") on HotWired'],
+        toyDesc: 'Hear a 1994 Mosaic hypertext link click & view real HTML 1.0 source spirit.',
+        toyLabel: '🔊 Beep Mosaic PC Speaker',
+        sources: 'CERN WorldWideWeb Archive (info.cern.ch), Computer History Museum 1994 Timeline, Internet Archive Wayback Machine.'
+      },
+      1999: {
+        chrome: 'Netscape Communicator 4.7 — GeoCities',
+        url: 'http://www.geocities.com/SunsetStrip/1999/',
+        headline: '~* WELCOME TO 1999: DIAL-UP & GEOCITIES *~',
+        intro: 'Animated "Under Construction" GIFs, Webrings, Yahoo buys GeoCities for $3.57B, Napster changes music forever, and everyone worries about the Y2K bug.',
+        sites: ['GeoCities Neighborhoods', 'Napster P2P MP3 Sharing', 'Neopets (launched Nov 1999)', 'Slashdot & AIM (AOL Instant Messenger)'],
+        memes: ['Dancing Baby (Oogachaka)', 'Hampster Dance ("Dee-da-dee-do...")', 'Y2K Compliance Panic', 'The Matrix "Bullet Time"'],
+        toyDesc: 'Simulate an authentic 56k Dial-Up Modem handshake squawk via Web Audio API!',
+        toyLabel: '📞 Connect 56k Dial-Up Modem',
+        sources: 'Internet Archive GeoCities Special Collection, Computer History Museum (Napster 1999), Know Your Meme (Dancing Baby).'
+      },
+      2004: {
+        chrome: 'Mozilla Firefox 1.0 — Web 2.0 Beta',
+        url: 'https://www.myspace.com/tom',
+        headline: '2004: MySpace Top 8, Gmail 1GB & Flash Games',
+        intro: 'Tab-based browsing arrives! You customize your MySpace HTML profile with auto-playing music, Gmail shocks everyone with 1 GB of free storage on April 1, and Newgrounds Flash animations rule school computer labs.',
+        sites: ['MySpace (Tom is your first friend)', 'Gmail Beta (1 GB free storage)', 'Newgrounds & Miniclip Flash Games', 'Homestar Runner & Flickr'],
+        memes: ['Numa Numa Guy (Gary Brolsma)', 'Badger Badger Badger Mushroom', 'Leeroy Jenkins (early WoW era prep)', '"Do a Barrel Roll" / Star Fox'],
+        toyDesc: 'Check your simulated 2004 MySpace Top Friends & play an XP chime!',
+        toyLabel: '👥 Shuffle MySpace Top 4',
+        sources: 'Wayback Machine (myspace.com 2004), Official Google Blog (April 1, 2004 Gmail launch), Know Your Meme.'
+      },
+      2007: {
+        chrome: 'Safari / Firefox 2 — Early YouTube Era',
+        url: 'http://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        headline: '2007: 5-Star Ratings, iPhone 1 & "Broadcast Yourself"',
+        intro: 'Videos had 5 yellow stars instead of thumbs up! Twitter asks "What are you doing?" in 140 characters, Steve Jobs unveils the first iPhone, and clicking a mysterious link means getting Rickrolled.',
+        sites: ['YouTube (5-star rating widget)', 'Twitter (140-char SMS status box)', 'Digg v3 & early Reddit', 'Apple.com (iPhone 1 keynote)'],
+        memes: ['Rickrolling ("Never Gonna Give You Up")', 'Charlie Bit My Finger', 'Chocolate Rain (Tay Zonday)', 'LOLcats ("I Can Has Cheezburger?")'],
+        toyDesc: 'Test a 2007 140-character tweet counter or risk a simulated Rickroll chime!',
+        toyLabel: '⭐ Rate 5 Stars + Mystery Link',
+        sources: 'Internet Archive YouTube 2007 captures, Know Your Meme (Rickroll / Charlie Bit My Finger), Twitter 2007 Archive.'
+      },
+      2011: {
+        chrome: 'Google Chrome 12 — Meme Golden Age',
+        url: 'https://www.nyan.cat/',
+        headline: '2011: Nyan Cat, Rage Comics & Minecraft',
+        intro: 'Pop-Tart cat flies through space forever, Rage Comics dominate forums, Minecraft reaches 1.0 full release, and Spotify launches in the United States.',
+        sites: ['Nyan.cat', '9GAG & Reddit Rage Comics', 'Minecraft.net (1.0 release)', 'Spotify US Launch & Tumblr'],
+        memes: ['Nyan Cat (April 2011)', 'Trollface / Forever Alone / Y U NO', 'Rebecca Black — "Friday"', 'Scumbag Steve & Good Guy Greg'],
+        toyDesc: 'Play a retro 8-bit Nyan chiptune arpeggio in your browser!',
+        toyLabel: '🌈 Play 8-Bit Nyan Chime',
+        sources: 'Know Your Meme (Nyan Cat 2011, Rage Comics), Minecraft Wiki 1.0.0 release history, Internet Archive.'
+      },
+      2016: {
+        chrome: 'Mobile Chrome 54 — Peak Viral Culture',
+        url: 'https://vine.co/popular',
+        headline: '2016: Pokemon GO Summer, Vine & Lo-Fi Beats',
+        intro: 'Everyone walks around parks catching Pikachu at 2 AM, 6-second Vine loops define comedy, groups freeze mid-air for the Mannequin Challenge, and vaporwave aesthetics flood feeds.',
+        sites: ['Vine (6-second looping videos)', 'Pokemon GO AR Maps', 'Twitch IRL & Discord rising', 'SoundCloud / Lo-Fi Hip Hop streams'],
+        memes: ['Harambe tributes', 'Arthur Fist & Evil Kermit', 'Mannequin Challenge', 'Dat Boi ("here come dat boi!")'],
+        toyDesc: 'Roll a 2016 Pokemon GO radar ping & vaporwave synth chord!',
+        toyLabel: '✨ Scan 2016 Nearby Radar',
+        sources: 'Know Your Meme 2016 Archive, Wayback Machine (vine.co 2016), Niantic Pokemon GO July 2016 release notes.'
+      }
+    };
+
+    let currentEra = 1999;
+    let audioCtx = null;
+    const guestbook = {
+      1994: ['Tim: Testing Mosaic 2.0 from campus terminal!'],
+      1999: ['CyberKid99: Signing in from Windows 98 SE! Don\'t pick up the phone!'],
+      2004: ['Tom: Thanks for the add!! Pc4Pc?'],
+      2007: ['xX_Sk8er_Xx: 5 stars!! First!!'],
+      2011: ['CraftSteve: Diamonds at Y=12!'],
+      2016: ['Trainer99: Just found a Dragonite down the street!!']
+    };
+
+    function synthTone(freqs, dur = 0.08, type = 'square') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        let t = audioCtx.currentTime;
+        for (const f of freqs) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.08, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + dur);
+          t += dur * 0.9;
+        }
+      } catch {}
+    }
+
+    function renderEra(yr) {
+      currentEra = yr;
+      const e = ERAS[yr];
+      document.body.className = `era-${yr}`;
+      document.querySelectorAll('.era-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.yr) === yr));
+      document.getElementById('chromeTitle').textContent = e.chrome;
+      document.getElementById('addressBar').textContent = e.url;
+      document.getElementById('hitCounter').textContent = `Era: ${yr}`;
+      document.getElementById('eraHeadline').textContent = e.headline;
+      document.getElementById('eraIntro').textContent = e.intro;
+      document.getElementById('sitesList').innerHTML = e.sites.map((s) => `<li>${s}</li>`).join('');
+      document.getElementById('memesList').innerHTML = e.memes.map((m) => `<li>${m}</li>`).join('');
+      document.getElementById('toyDesc').textContent = e.toyDesc;
+      document.getElementById('toyBtn').textContent = e.toyLabel;
+      document.getElementById('toyOutput').textContent = '';
+      document.getElementById('sourcesText').textContent = e.sources;
+      renderGuestbook();
+    }
+
+    function renderGuestbook() {
+      const list = guestbook[currentEra] || [];
+      document.getElementById('gbList').innerHTML = list.map((line) => `<div>• ${line}</div>`).join('');
+    }
+
+    const pills = document.getElementById('eraPills');
+    Object.keys(ERAS).forEach((yr) => {
+      const btn = document.createElement('button');
+      btn.className = 'era-btn';
+      btn.dataset.yr = yr;
+      btn.textContent = yr;
+      btn.addEventListener('click', () => renderEra(Number(yr)));
+      pills.appendChild(btn);
+    });
+
+    document.getElementById('toyBtn').addEventListener('click', () => {
+      const out = document.getElementById('toyOutput');
+      if (currentEra === 1994) { synthTone([880], 0.06, 'square'); out.textContent = '<A HREF="index.html">Hypertext loaded in 0.4s at 14.4 kbps!</A>'; }
+      else if (currentEra === 1999) { synthTone([1200, 2400, 980, 1850, 1400, 2100], 0.09, 'sawtooth'); out.textContent = 'Connected at 52,000 bps! Welcome to GeoCities!'; }
+      else if (currentEra === 2004) { synthTone([523, 659, 784, 1046], 0.09, 'triangle'); out.textContent = 'Top Friends: 1. Tom  2. xX_Emo_Xx  3. GaryBrolsma  4. StrongBad'; }
+      else if (currentEra === 2007) { synthTone([392, 440, 494, 440, 587], 0.11, 'triangle'); out.textContent = '★★★★★ Rated 5/5! Never gonna give you up!'; }
+      else if (currentEra === 2011) { synthTone([659, 784, 880, 784, 988, 1046], 0.08, 'square'); out.textContent = 'Nyan~ Nyan~ Nyan~ Achievement Unlocked: Getting Wood!'; }
+      else { synthTone([440, 554, 659, 880], 0.13, 'sine'); out.textContent = 'Nearby Radar: Pikachu (3 footprints away)!'; }
+    });
+
+    document.getElementById('gbBtn').addEventListener('click', () => {
+      const inp = document.getElementById('gbInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      guestbook[currentEra].unshift(`Visitor: ${v.replace(/</g, '&lt;')}`);
+      inp.value = '';
+      renderGuestbook();
+    });
+
+    renderEra(1999);
+  </script>
+</body>
+</html>
